@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Clínico ColSalud &amp; Bienestar | Atención Médica Integral en Colombia</title>
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================================
+         DEFINICIONES DE DEGRADADOS Y SELLOS INSTITUCIONALES SVG (COLSALUD)
+         ===================================================================== -->
+    <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+        <defs>
+            <linearGradient id="colsaludEucalipto" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0e745c"/>
+                <stop offset="100%" stop-color="#074435"/>
+            </linearGradient>
+            <linearGradient id="colsaludTerracota" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e36b4b"/>
+                <stop offset="100%" stop-color="#be4628"/>
+            </linearGradient>
+            <linearGradient id="colsaludMenta" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eef7f4"/>
+                <stop offset="100%" stop-color="#d5eae3"/>
+            </linearGradient>
+            <linearGradient id="colsaludArena" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf1ed"/>
+                <stop offset="100%" stop-color="#f7dcd3"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Enlace rápido de accesibilidad (WCAG 2.2 / NTC 5854) -->
+    <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Barra flotante de accesibilidad visual -->
+    <aside class="barra-accesibilidad" aria-label="Herramientas de accesibilidad visual">
+        <button type="button" id="btnTema" class="btn btn-sm btn-accesibilidad" aria-pressed="false" title="Alternar modo claro u oscuro">
+            Modo oscuro
+        </button>
+        <button type="button" id="btnTexto" class="btn btn-sm btn-accesibilidad" aria-pressed="false" title="Aumentar o restablecer tamaño de letra">
+            Texto A+
+        </button>
+    </aside>
+
+    <!-- =====================================================================
+         PANTALLA EMERGENTE 1 (AL INICIAR): LANDING PAGE DE VACUNACIÓN GRATUITA
+         Se despliega automáticamente apenas el visitante entra al sitio web
+         ===================================================================== -->
+    <aside id="modalVacunacionOverlay"
+        class="vacuna-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalVacuna"
+        aria-describedby="subtituloModalVacuna">
+
+        <article class="vacuna-card text-center">
+            <button type="button"
+                id="cerrarVacunaX"
+                class="btn-cerrar-svg vacuna-cerrar-x"
+                aria-label="Cerrar pantalla emergente de vacunación">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <header class="mb-3">
+                <span class="badge rounded-pill badge-terracota px-3 py-2 mb-2 fw-semibold d-inline-flex align-items-center gap-2">
+                    <!-- Ilustración SVG original: Escudo de inmunización con vial clínico y hoja -->
+                    <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+                        <path d="M16 3l10.5 4.4v7.8c0 6.5-4.4 12.1-10.5 13.8C9.9 27.3 5.5 21.7 5.5 15.2V7.4L16 3z" fill="url(#colsaludArena)" stroke="url(#colsaludTerracota)" stroke-width="1.8" stroke-linejoin="round"/>
+                        <rect x="13.8" y="10" width="4.4" height="9.5" rx="1.2" fill="#ffffff" stroke="#0b5e4a" stroke-width="1.5"/>
+                        <path d="M16 7.5V10M16 19.5V23M13 7.5h6M13.8 14h4.4" stroke="#0b5e4a" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>Campaña Institucional de Salud Preventiva • Sin costo</span>
+                </span>
+
+                <h2 id="tituloModalVacuna" class="h3 fw-bold text-primary mt-1 mb-1">
+                    ¡Vacúnate Viernes y Sábados! ¡Totalmente Gratis!
+                </h2>
+
+                <p id="subtituloModalVacuna" class="text-muted small mb-0">
+                    Jornada exclusiva del Centro de Vacunación e Inmunización en el <strong>Piso 2</strong> de nuestra sede.
+                </p>
+            </header>
+
+            <!-- Imagen oficial del landing page -->
+            <figure class="my-3 overflow-hidden rounded-4 border shadow-sm">
+                <a href="#citas" id="enlaceBannerVacuna" aria-label="Agendar mi turno en la jornada gratuita de vacunación">
+                    <img src="banner_vacunacion.jpg"
+                        class="img-fluid w-100"
+                        alt="Jornada de vacunación gratuita viernes y sábados de 7:30 a. m. a 4:00 p. m. en el Piso 2 de Centro Clínico ColSalud &amp; Bienestar">
+                </a>
+            </figure>
+
+            <!-- Condiciones de la jornada con ilustraciones vectoriales propias -->
+            <ul class="list-group list-group-flush rounded-4 border mb-4 small text-start">
+                <li class="list-group-item d-flex align-items-start gap-2">
+                    <svg class="icono-lista-svg mt-1" viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+                        <rect x="3" y="5" width="22" height="19" rx="5" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.7"/>
+                        <path d="M3 10.5h22" stroke="#0b5e4a" stroke-width="1.7"/>
+                        <path d="M8.5 3v4M19.5 3v4" stroke="url(#colsaludTerracota)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9.5 16.5l2.8 2.8 6.2-5.8" stroke="#d15637" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span><strong>Días habilitados para vacunación:</strong> Únicamente <strong>Viernes y Sábados</strong> (los demás días atendemos consulta externa médica y laboratorio).</span>
+                </li>
+                <li class="list-group-item d-flex align-items-start gap-2">
+                    <svg class="icono-lista-svg mt-1" viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+                        <circle cx="14" cy="14" r="10.5" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.7"/>
+                        <circle cx="14" cy="14" r="7.5" stroke="#0b5e4a" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        <path d="M14 8.2V14l4.2 2.5" stroke="url(#colsaludTerracota)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span><strong>Horario continuo de vacunación:</strong> De <strong>7:30 a. m. a 4:00 p. m.</strong></span>
+                </li>
+                <li class="list-group-item d-flex align-items-start gap-2">
+                    <svg class="icono-lista-svg mt-1" viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+                        <path d="M14 25s-7.8-6.2-7.8-12.5a7.8 7.8 0 1115.6 0C21.8 18.8 14 25 14 25z" fill="url(#colsaludArena)" stroke="url(#colsaludTerracota)" stroke-width="1.7"/>
+                        <path d="M14 9.2v6M11 12.2h6" stroke="#0b5e4a" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                    <span><strong>Ubicación exacta:</strong> <strong>Piso 2 — Ala Norte (Sala de Vacunación e Inmunización)</strong>, Av. Salud y Bienestar #450, Edificio Médico Central.</span>
+                </li>
+                <li class="list-group-item d-flex align-items-start gap-2">
+                    <svg class="icono-lista-svg mt-1" viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+                        <rect x="3" y="6" width="22" height="16" rx="4" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.7"/>
+                        <circle cx="9.5" cy="13.5" r="2.5" fill="url(#colsaludTerracota)"/>
+                        <path d="M14.5 11.5h7M14.5 15.5h5" stroke="#0b5e4a" stroke-width="1.9" stroke-linecap="round"/>
+                    </svg>
+                    <span><strong>Requisitos:</strong> Documento de identidad vigente y carné de vacunación (si lo tienes).</span>
+                </li>
+            </ul>
+
+            <footer class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                <button type="button" id="btnAgendarVacuna" class="btn btn-medico btn-lg px-4 d-inline-flex align-items-center justify-content-center gap-2">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2.5l7.5 3.2v5.8c0 4.8-3.2 9-7.5 10.3-4.3-1.3-7.5-5.5-7.5-10.3V5.7L12 2.5z"/>
+                        <path d="M12 8.5v6M9 11.5h6"/>
+                    </svg>
+                    <span>Agendar mi vacuna</span>
+                </button>
+                <button type="button" id="cerrarVacunaBtn" class="btn btn-outline-medico btn-lg px-4">
+                    Ingresar al portal clínico
+                </button>
+            </footer>
+        </article>
+    </aside>
+
+    <!-- =====================================================================
+         PANTALLA EMERGENTE 2 (AL INICIAR): AVISO DE POLÍTICA DE COOKIES
+         Aparece automáticamente al ingresar para aceptar o rechazar cookies
+         ===================================================================== -->
+    <aside id="bannerCookies"
+        class="cookies-banner"
+        role="region"
+        aria-label="Aviso de privacidad y política de cookies">
+        <section class="container">
+            <section class="row align-items-center g-3">
+                <section class="col-lg-8">
+                    <p class="d-flex align-items-start gap-3 m-0 small">
+                        <span class="cookies-icono d-none d-sm-inline-flex" aria-hidden="true">
+                            <!-- Ilustración SVG original: Sello de privacidad clínica y custodia -->
+                            <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+                                <path d="M18 4l11.5 4.8v8.6c0 7-4.8 13-11.5 15-6.7-2-11.5-8-11.5-15V8.8L18 4z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.9" stroke-linejoin="round"/>
+                                <rect x="13.5" y="16.5" width="9" height="7" rx="1.8" fill="url(#colsaludTerracota)"/>
+                                <path d="M15.4 16.5v-2.1a2.6 2.6 0 015.2 0v2.1" stroke="#0b5e4a" stroke-width="1.9" stroke-linecap="round"/>
+                                <circle cx="18" cy="20" r="1" fill="#ffffff"/>
+                            </svg>
+                        </span>
+                        <span>
+                            <strong>Privacidad y cookies técnicas:</strong> Utilizamos almacenamiento local del navegador únicamente para recordar tus preferencias de accesibilidad (modo oscuro y tamaño de letra), sin recopilar datos clínicos. Consulta nuestra
+                            <a href="#modalPoliticaCookies"
+                                class="fw-semibold text-primary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalPoliticaCookies">
+                                Política de Cookies
+                            </a>.
+                        </span>
+                    </p>
+                </section>
+                <section class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+                    <button type="button" id="btnRechazarCookies" class="btn btn-outline-medico btn-sm px-3">
+                        Rechazar
+                    </button>
+                    <button type="button" id="btnAceptarCookies" class="btn btn-medico btn-sm px-4">
+                        Aceptar cookies
+                    </button>
+                </section>
+            </section>
+        </section>
+    </aside>
+
+    <!-- =====================================================================
+         BARRA DE NAVEGACIÓN PRINCIPAL CON LOGOTIPO OFICIAL DE COLSALUD (STICKY)
+         ===================================================================== -->
+    <header class="sticky-top" style="z-index: 1040;">
+        <nav class="navbar navbar-expand-lg shadow-sm barra-navegacion" aria-label="Navegación principal">
+            <section class="container">
+
+                <!-- Emblema institucional exclusivo de Centro Clínico ColSalud & Bienestar -->
+                <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="#inicio">
+                    <svg class="logo-colsalud" viewBox="0 0 52 52" width="46" height="46" fill="none" aria-hidden="true">
+                        <!-- Escudo orgánico suave -->
+                        <rect x="2" y="2" width="48" height="48" rx="16" fill="url(#colsaludMenta)" stroke="#c2dcd3" stroke-width="1.5"/>
+                        <!-- Hoja botánica de bienestar -->
+                        <path d="M37 11c-6.5 0-11 4-12.2 10 5.8-.5 10.5-4 12.2-10z" fill="#0b5e4a" fill-opacity="0.22"/>
+                        <path d="M26 21c3.2-3 6.8-5.5 10.2-7.5" stroke="#0b5e4a" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
+                        <!-- Corazón clínico bicolor -->
+                        <path d="M26 40.5S12.5 32 12.5 22.3c0-4.7 3.6-8.1 8-8.1 2.6 0 4.6 1.3 5.5 3.1.9-1.8 2.9-3.1 5.5-3.1 4.4 0 8 3.4 8 8.1 0 9.7-13.5 18.2-13.5 18.2z" fill="url(#colsaludEucalipto)"/>
+                        <!-- Arco terracota cálido -->
+                        <path d="M26 17.3c.9-1.8 2.9-3.1 5.5-3.1 4.4 0 8 3.4 8 8.1 0 9.7-13.5 18.2-13.5 18.2" stroke="url(#colsaludTerracota)" stroke-width="2.7" stroke-linecap="round"/>
+                        <!-- Cruz médica blanca centrada -->
+                        <path d="M26 21v8.6M21.7 25.3h8.6" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round"/>
+                    </svg>
+                    <span class="lh-1">
+                        <span class="d-block small text-uppercase fw-semibold text-terracota" style="font-size: 0.65rem; letter-spacing: 0.08em;">Centro Clínico</span>
+                        <span>ColSalud &amp; Bienestar</span>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <section class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#servicios">Servicios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#nosotros">Nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#derechos-atencion">Atención al Usuario</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#citas">Citas</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto">Contacto</a>
+                        </li>
+                        <li class="nav-item ms-lg-1 mt-2 mt-lg-0">
+                            <a class="btn btn-outline-medico btn-sm" href="#modalPortalPacientes" data-bs-toggle="modal" data-bs-target="#modalPortalPacientes">
+                                Portal Pacientes
+                            </a>
+                        </li>
+                        <li class="nav-item ms-lg-1 mt-2 mt-lg-0">
+                            <a class="btn btn-medico btn-sm" href="#citas">
+                                Agendar cita
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </section>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL
+         ===================================================================== -->
+    <main id="contenido">
+
+        <!-- Franja superior con acceso directo a la ventana emergente de vacunación -->
+        <section class="container-fluid franja-bienestar py-2 border-bottom" aria-label="Aviso de jornada de vacunación">
+            <section class="container">
+                <section class="row align-items-center g-2 text-center text-md-start">
+                    <section class="col small fw-semibold text-primary d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+                        <svg viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+                            <path d="M14 2.5l9 3.8v6.8c0 5.6-3.8 10.5-9 12-5.2-1.5-9-6.4-9-12V6.3l9-3.8z" fill="url(#colsaludArena)" stroke="url(#colsaludTerracota)" stroke-width="1.8"/>
+                            <path d="M14 9v7.5M10.2 12.8h7.6" stroke="#0b5e4a" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Jornada Gratuita de Vacunación: Viernes y Sábados de 7:30 a. m. a 4:00 p. m. • Piso 2 (Sala de Vacunación)</span>
+                    </section>
+                    <section class="col-auto mx-auto mx-md-0">
+                        <button type="button" id="abrirVacunaDesdeFranja" class="btn btn-sm btn-outline-medico py-1 px-3">
+                            Ver cartelera de vacunación
+                        </button>
+                    </section>
+                </section>
+            </section>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN INICIO Y CAMPAÑAS PREVENTIVAS POR EDAD
+             ===================================================================== -->
+        <section class="hero py-5" id="inicio" aria-label="Bienvenida y campañas preventivas por edad">
+            <section class="container">
+
+                <section class="row align-items-center g-4 mb-5">
+                    <article class="col-lg-7">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 mb-3 fw-semibold d-inline-flex align-items-center gap-2">
+                            <!-- Ilustración SVG original: Estetoscopio con corazón clínico -->
+                            <svg viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+                                <path d="M7.5 4.5v6a4.8 4.8 0 009.6 0v-6" stroke="#0b5e4a" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M12.3 15.3v3.5a4.8 4.8 0 009.6 0v-3.2" stroke="#0b5e4a" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="21.9" cy="13.2" r="2.6" fill="url(#colsaludTerracota)"/>
+                                <circle cx="21.9" cy="13.2" r="1" fill="#ffffff"/>
+                            </svg>
+                            <span>Salud humana, cercana y preventiva en Colombia</span>
+                        </span>
+
+                        <h1 class="display-5 fw-bold lh-sm text-primary">
+                            Cuidamos tu salud hoy, para que disfrutes cada etapa mañana
+                        </h1>
+
+                        <p class="lead text-muted mt-3">
+                            En <strong>Centro Clínico ColSalud &amp; Bienestar</strong> atendemos tus consultas médicas y exámenes de <strong>lunes a sábado</strong>, y contamos con nuestra <strong>Sala de Vacunación Gratuita</strong> los <strong>viernes y sábados</strong> en el Piso 2.
+                        </p>
+
+                        <nav class="d-flex flex-wrap gap-3 mt-4" aria-label="Acciones principales de inicio">
+                            <a href="#campanas-edad" class="btn btn-medico btn-lg px-4 shadow-sm d-inline-flex align-items-center gap-2">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 21s-7.5-4.8-7.5-10.3a4.4 4.4 0 017.5-3.1 4.4 4.4 0 017.5 3.1C19.5 16.2 12 21 12 21z"/>
+                                    <path d="M8.5 11.5h2l1.2-2.3 1.6 4.6 1.2-2.3h2"/>
+                                </svg>
+                                <span>Explorar mi plan por edad</span>
+                            </a>
+                            <a href="#citas" class="btn btn-outline-medico btn-lg px-4 d-inline-flex align-items-center gap-2">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="17" rx="4"/>
+                                    <path d="M8 2.5v3M16 2.5v3M3 9.5h18M9 14.5l2 2 4-4"/>
+                                </svg>
+                                <span>Agendar cita médica</span>
+                            </a>
+                        </nav>
+
+                        <!-- Indicadores institucionales con emblemas vectoriales propios -->
+                        <ul class="row g-3 mt-4 pt-3 border-top list-unstyled mb-0">
+                            <li class="col-4 d-flex align-items-center gap-2">
+                                <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+                                    <rect x="3" y="6" width="34" height="30" rx="9" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.8"/>
+                                    <path d="M3 14h34" stroke="#0b5e4a" stroke-width="1.8"/>
+                                    <path d="M12 3.5v5M28 3.5v5" stroke="url(#colsaludTerracota)" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M13.5 23.5l3.6 3.6 8.4-7.8" stroke="#d15637" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>
+                                    <strong class="d-block h6 fw-bold text-primary mb-0">Lun – Sáb</strong>
+                                    <span class="small text-muted">Consulta externa</span>
+                                </span>
+                            </li>
+                            <li class="col-4 d-flex align-items-center gap-2">
+                                <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+                                    <path d="M20 4l13 5.4v9.5c0 7.8-5.4 14.5-13 16.6-7.6-2.1-13-8.8-13-16.6V9.4L20 4z" fill="url(#colsaludArena)" stroke="url(#colsaludTerracota)" stroke-width="1.8"/>
+                                    <path d="M20 13.5v11M14.5 19h11" stroke="#0b5e4a" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                                <span>
+                                    <strong class="d-block h6 fw-bold text-primary mb-0">Vie y Sáb</strong>
+                                    <span class="small text-muted">Vacunas Piso 2</span>
+                                </span>
+                            </li>
+                            <li class="col-4 d-flex align-items-center gap-2">
+                                <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+                                    <circle cx="20" cy="20" r="15.5" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.8"/>
+                                    <circle cx="20" cy="20" r="11" stroke="#0b5e4a" stroke-opacity="0.25" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+                                    <path d="M20 11.5V20l5.5 3.3" stroke="url(#colsaludTerracota)" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                                <span>
+                                    <strong class="d-block h6 fw-bold text-primary mb-0">20 min</strong>
+                                    <span class="small text-muted">Turnos puntuales</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Fotografía principal del equipo clínico -->
+                    <figure class="col-lg-5 text-center mt-4 mt-lg-0 mb-0">
+                        <img
+                            src="centroclini.jpg"
+                            class="img-fluid rounded-4 shadow"
+                            alt="Equipo médico del Centro Clínico ColSalud &amp; Bienestar atendiendo con calidez">
+                        <figcaption class="card border-0 shadow-sm p-3 rounded-4 text-start mt-3">
+                            <span class="d-flex align-items-center gap-3">
+                                <svg viewBox="0 0 44 44" width="42" height="42" fill="none" aria-hidden="true">
+                                    <rect x="2" y="2" width="40" height="40" rx="14" fill="url(#colsaludEucalipto)"/>
+                                    <path d="M14 22.5l5 5 11-11.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="33" cy="11" r="3" fill="url(#colsaludTerracota)"/>
+                                </svg>
+                                <span class="small">
+                                    <strong class="d-block text-primary">Atención Integral por Etapas de Vida</strong>
+                                    <span class="text-muted">Selecciona tu grupo de edad abajo y conoce tu chequeo recomendado.</span>
+                                </span>
+                            </span>
+                        </figcaption>
+                    </figure>
+                </section>
+
+                <!-- Selector interactivo de campañas por edad con emblemas SVG originales -->
+                <section class="card border-0 shadow-sm rounded-4 p-4 p-md-5" id="campanas-edad" aria-labelledby="tituloCampanas">
+                    <header class="text-center mb-4">
+                        <h2 id="tituloCampanas" class="h3 fw-bold text-primary">
+                            ¿Qué necesita tu cuerpo hoy? Elige tu rango de edad
+                        </h2>
+                        <p class="text-muted mb-0">
+                            Selecciona una etapa para ver la campaña preventiva recomendada por nuestros especialistas.
+                        </p>
+                    </header>
+
+                    <!-- Pestañas por rango de edad con ilustraciones vectoriales propias -->
+                    <ul class="nav nav-pills nav-fill gap-2 p-2 rounded-4 bg-body-tertiary mb-4" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold py-2" id="tab-0-5" data-bs-toggle="pill" data-bs-target="#pane-0-5" type="button" role="tab" aria-controls="pane-0-5" aria-selected="true">
+                                <!-- SVG 0-5 años: Escudo pediátrico con corazón protector y hoja -->
+                                <svg class="d-block mx-auto mb-1" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+                                    <path d="M20 4l12.5 5.2v9c0 7.6-5.2 14.1-12.5 16.1C12.7 32.3 7.5 25.8 7.5 18.2v-9L20 4z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M20 26s-6.2-3.9-6.2-8.3a3.6 3.6 0 016.2-2.5 3.6 3.6 0 016.2 2.5C26.2 22.1 20 26 20 26z" fill="#d15637"/>
+                                </svg>
+                                <span>0 a 5 años</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-6-10" data-bs-toggle="pill" data-bs-target="#pane-6-10" type="button" role="tab" aria-controls="pane-6-10" aria-selected="false">
+                                <!-- SVG 6-10 años: Salud escolar y odontología preventiva -->
+                                <svg class="d-block mx-auto mb-1" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+                                    <path d="M14 9c2.5 0 4.2 1.4 6 1.4s3.5-1.4 6-1.4c3.6 0 6.2 3 6.2 7 0 5-2.5 8-3.4 13.2-.5 2.4-2.9 2.8-3.8.5l-2-5c-.7-1.6-2.3-1.6-3 0l-2 5c-.9 2.3-3.3 1.9-3.8-.5C9.3 24 6.8 21 6.8 16c0-4 2.6-7 6.2-7z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M20 14.5v4.5M17.8 16.8h4.4" stroke="#d15637" stroke-width="2.1" stroke-linecap="round"/>
+                                </svg>
+                                <span>6 a 10 años</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-10-20" data-bs-toggle="pill" data-bs-target="#pane-10-20" type="button" role="tab" aria-controls="pane-10-20" aria-selected="false">
+                                <!-- SVG 10-20 años: Crecimiento activo y equilibrio -->
+                                <svg class="d-block mx-auto mb-1" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+                                    <circle cx="20" cy="20" r="14.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M12 24.5l5-5 4 4 7-8" stroke="#d15637" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M23.5 15.5h4.5V20" stroke="#d15637" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>10 a 20 años</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-20-40" data-bs-toggle="pill" data-bs-target="#pane-20-40" type="button" role="tab" aria-controls="pane-20-40" aria-selected="false">
+                                <!-- SVG 20-40 años: Corazón con pulso preventivo -->
+                                <svg class="d-block mx-auto mb-1" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+                                    <path d="M20 33.5S7.5 25.6 7.5 16.4a7.2 7.2 0 0112.5-5 7.2 7.2 0 0112.5 5c0 9.2-12.5 17.1-12.5 17.1z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M12.5 19.5h4l2-3.8 2.6 7.6 1.9-3.8h4.5" stroke="#d15637" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>20 a 40 años</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold py-2" id="tab-40-mas" data-bs-toggle="pill" data-bs-target="#pane-40-mas" type="button" role="tab" aria-controls="pane-40-mas" aria-selected="false">
+                                <!-- SVG 40+ años: Hoja botánica de longevidad y salud -->
+                                <svg class="d-block mx-auto mb-1" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+                                    <path d="M30 10C17.5 10 10 16.8 10 28c10.2 0 20-5.6 20-18z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M10 30.5c4.5-4.5 10-9 17-13.5" stroke="#d15637" stroke-width="2.3" stroke-linecap="round"/>
+                                </svg>
+                                <span>40+ años</span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Contenido de cada pestaña -->
+                    <section class="tab-content" id="pills-tabContent">
+
+                        <!-- 1. Primera infancia (0 a 5 años) -->
+                        <article class="tab-pane fade show active" id="pane-0-5" role="tabpanel" aria-labelledby="tab-0-5" tabindex="0">
+                            <section class="row align-items-center g-4">
+                                <section class="col-md-7">
+                                    <span class="badge badge-terracota mb-2">Primera Infancia (0 – 5 años)</span>
+                                    <h3 class="h4 fw-bold text-primary">Escudo de Protección: Esquema de Vacunación al Día</h3>
+                                    <p class="text-muted">
+                                        Los primeros años construyen las defensas para toda la vida. Acompañamos el crecimiento infantil con valoración pediátrica (lunes a sábado) y vacunación gratuita (viernes y sábados en el Piso 2).
+                                    </p>
+                                    <ul class="list-unstyled small mb-4">
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Actualización gratuita de vacunas PAI (Viernes y Sábados, 7:30 a. m. – 4:00 p. m.).</li>
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Control de crecimiento, peso, talla y neurodesarrollo en Pediatría.</li>
+                                        <li><span class="check-clinico" aria-hidden="true">✓</span>Guía nutricional y de cuidado para madres, padres y cuidadores.</li>
+                                    </ul>
+                                    <nav class="d-flex flex-wrap gap-2" aria-label="Acciones primera infancia">
+                                        <a href="#citas" class="btn btn-medico btn-seleccionar-servicio" data-modalidad="vacunacion">
+                                            Agendar vacunación gratuita (Vie/Sáb)
+                                        </a>
+                                        <a href="#citas" class="btn btn-outline-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Pediatría">
+                                            Agendar control en Pediatría
+                                        </a>
+                                    </nav>
+                                </section>
+                                <aside class="col-md-5">
+                                    <section class="p-4 rounded-4 caja-destacada text-center">
+                                        <svg class="mb-2" viewBox="0 0 72 72" width="68" height="68" fill="none" aria-hidden="true">
+                                            <circle cx="36" cy="36" r="32" fill="var(--bg-tarjeta)" stroke="var(--borde-suave)" stroke-width="2"/>
+                                            <path d="M36 15l16 6.8v12.5c0 10.2-6.8 19-16 21.5-9.2-2.5-16-11.3-16-21.5V21.8L36 15z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2.4" stroke-linejoin="round"/>
+                                            <path d="M29 36l4.8 4.8L43.5 30.5" stroke="url(#colsaludTerracota)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <h4 class="h6 fw-bold text-primary">Protección oportuna</h4>
+                                        <p class="small mb-0">
+                                            Mantener el esquema de inmunización al día protege a los niños frente a enfermedades prevenibles desde sus primeros meses.
+                                        </p>
+                                    </section>
+                                </aside>
+                            </section>
+                        </article>
+
+                        <!-- 2. Etapa escolar (6 a 10 años) -->
+                        <article class="tab-pane fade" id="pane-6-10" role="tabpanel" aria-labelledby="tab-6-10" tabindex="0">
+                            <section class="row align-items-center g-4">
+                                <section class="col-md-7">
+                                    <span class="badge bg-primary-subtle text-primary mb-2">Etapa Escolar (6 – 10 años)</span>
+                                    <h3 class="h4 fw-bold text-primary">Regreso a Clases Saludable: Chequeo General Integral</h3>
+                                    <p class="text-muted">
+                                        Verifica su bienestar físico y bucal para que tengan toda la concentración y energía en el colegio.
+                                    </p>
+                                    <ul class="list-unstyled small mb-4">
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Control de peso, talla y tamizaje visual y auditivo básico.</li>
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Higiene oral preventiva y aplicación de sellantes en Odontología.</li>
+                                        <li><span class="check-clinico" aria-hidden="true">✓</span>Certificado médico escolar y exámenes básicos de laboratorio.</li>
+                                    </ul>
+                                    <nav class="d-flex flex-wrap gap-2" aria-label="Opciones etapa escolar">
+                                        <a href="#citas" class="btn btn-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Pediatría">
+                                            Agendar chequeo médico
+                                        </a>
+                                        <a href="#citas" class="btn btn-outline-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Odontología">
+                                            Valoración odontológica
+                                        </a>
+                                    </nav>
+                                </section>
+                                <aside class="col-md-5">
+                                    <section class="p-4 rounded-4 caja-destacada text-center">
+                                        <svg class="mb-2" viewBox="0 0 72 72" width="68" height="68" fill="none" aria-hidden="true">
+                                            <circle cx="36" cy="36" r="32" fill="var(--bg-tarjeta)" stroke="var(--borde-suave)" stroke-width="2"/>
+                                            <path d="M26 19c3.8 0 6.6 2.2 10 2.2s6.2-2.2 10-2.2c5.5 0 9.5 4.7 9.5 11.2 0 7.8-3.9 12.8-5.4 20.6-.7 3.6-4.5 4-5.8.7l-3.1-7.6c-1-2.5-3.4-2.5-4.4 0l-3.1 7.6c-1.3 3.3-5.1 2.9-5.8-.7C26.4 43 22.5 38 22.5 30.2c0-6.5 4-11.2 9.5-11.2z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2.2"/>
+                                            <path d="M36 27v7M32.5 30.5h7" stroke="url(#colsaludTerracota)" stroke-width="2.8" stroke-linecap="round"/>
+                                        </svg>
+                                        <h4 class="h6 fw-bold text-primary">Bienestar escolar</h4>
+                                        <p class="small mb-0">
+                                            Una valoración anual permite detectar a tiempo alteraciones visuales, bucales o nutricionales que influyen en el aprendizaje.
+                                        </p>
+                                    </section>
+                                </aside>
+                            </section>
+                        </article>
+
+                        <!-- 3. Adolescencia y juventud (10 a 20 años) -->
+                        <article class="tab-pane fade" id="pane-10-20" role="tabpanel" aria-labelledby="tab-10-20" tabindex="0">
+                            <section class="row align-items-center g-4">
+                                <section class="col-md-7">
+                                    <span class="badge badge-terracota mb-2">Adolescencia y Juventud (10 – 20 años)</span>
+                                    <h3 class="h4 fw-bold text-primary">Creciendo en Equilibrio: Seguimiento de Crecimiento y Hormonal</h3>
+                                    <p class="text-muted">
+                                        Acompañamos los cambios físicos, metabólicos y emocionales de la juventud en un entorno respetuoso y confidencial.
+                                    </p>
+                                    <ul class="list-unstyled small mb-4">
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Curvas de crecimiento, desarrollo puberal y salud nutricional.</li>
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Exámenes de perfil hormonal y hemograma en Laboratorio Clínico.</li>
+                                        <li><span class="check-clinico" aria-hidden="true">✓</span>Orientación en actividad física, higiene del sueño y autocuidado.</li>
+                                    </ul>
+                                    <nav class="d-flex flex-wrap gap-2" aria-label="Opciones adolescencia">
+                                        <a href="#citas" class="btn btn-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Medicina General">
+                                            Agendar valoración integral
+                                        </a>
+                                        <a href="#citas" class="btn btn-outline-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Laboratorio Clínico">
+                                            Agendar exámenes de perfil
+                                        </a>
+                                    </nav>
+                                </section>
+                                <aside class="col-md-5">
+                                    <section class="p-4 rounded-4 caja-destacada text-center">
+                                        <svg class="mb-2" viewBox="0 0 72 72" width="68" height="68" fill="none" aria-hidden="true">
+                                            <circle cx="36" cy="36" r="32" fill="var(--bg-tarjeta)" stroke="var(--borde-suave)" stroke-width="2"/>
+                                            <path d="M29 18h14M32.5 18v10.5l-8 15.8a3.4 3.4 0 003 4.9h17a3.4 3.4 0 003-4.9l-8-15.8V18" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M28 38.5h16" stroke="url(#colsaludTerracota)" stroke-width="2.8" stroke-linecap="round"/>
+                                        </svg>
+                                        <h4 class="h6 fw-bold text-primary">Desarrollo saludable</h4>
+                                        <p class="small mb-0">
+                                            El seguimiento médico oportuno fortalece hábitos saludables para toda la etapa adulta.
+                                        </p>
+                                    </section>
+                                </aside>
+                            </section>
+                        </article>
+
+                        <!-- 4. Adulto joven (20 a 40 años) -->
+                        <article class="tab-pane fade" id="pane-20-40" role="tabpanel" aria-labelledby="tab-20-40" tabindex="0">
+                            <section class="row align-items-center g-4">
+                                <section class="col-md-7">
+                                    <span class="badge bg-primary-subtle text-primary mb-2">Adulto Joven (20 – 40 años)</span>
+                                    <h3 class="h4 fw-bold text-primary">Bienestar en Equilibrio: Prevención y Hábitos Saludables</h3>
+                                    <p class="text-muted">
+                                        Evalúa tu estado general de salud, maneja el estrés diario y mantén tus controles preventivos al día.
+                                    </p>
+                                    <ul class="list-unstyled small mb-4">
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Consulta de Medicina General y evaluación de antecedentes familiares.</li>
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Chequeo metabólico y perfil lipídico según indicación médica.</li>
+                                        <li><span class="check-clinico" aria-hidden="true">✓</span>Refuerzo de vacunación adulto los viernes y sábados en el Piso 2.</li>
+                                    </ul>
+                                    <nav class="d-flex flex-wrap gap-2" aria-label="Opciones adulto joven">
+                                        <a href="#citas" class="btn btn-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Medicina General">Agendar valoración general</a>
+                                        <a href="#citas" class="btn btn-outline-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Laboratorio Clínico">Consultar exámenes</a>
+                                    </nav>
+                                </section>
+                                <aside class="col-md-5">
+                                    <section class="p-4 rounded-4 caja-destacada text-center">
+                                        <svg class="mb-2" viewBox="0 0 72 72" width="68" height="68" fill="none" aria-hidden="true">
+                                            <circle cx="36" cy="36" r="32" fill="var(--bg-tarjeta)" stroke="var(--borde-suave)" stroke-width="2"/>
+                                            <path d="M36 53S20 42.8 20 31.5a9 9 0 0116-5.8 9 9 0 0116 5.8C52 42.8 36 53 36 53z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2.4"/>
+                                            <path d="M26 35h5l2.8-5.6 3.9 11.2 2.8-5.6H46" stroke="url(#colsaludTerracota)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <h4 class="h6 fw-bold text-primary">Prevenir es cuidarte</h4>
+                                        <p class="small mb-0">Un control anual ayuda a identificar factores de riesgo antes de que generen síntomas.</p>
+                                    </section>
+                                </aside>
+                            </section>
+                        </article>
+
+                        <!-- 5. Madurez activa (40+ años) -->
+                        <article class="tab-pane fade" id="pane-40-mas" role="tabpanel" aria-labelledby="tab-40-mas" tabindex="0">
+                            <section class="row align-items-center g-4">
+                                <section class="col-md-7">
+                                    <span class="badge badge-terracota mb-2">Madurez Activa (40 años o más)</span>
+                                    <h3 class="h4 fw-bold text-primary">Cuidarte a Tiempo: Chequeo Preventivo Integral</h3>
+                                    <p class="text-muted">
+                                        A partir de los 40 años, el seguimiento periódico cardiovascular, metabólico y odontológico te permite vivir con plenitud.
+                                    </p>
+                                    <ul class="list-unstyled small mb-4">
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Control de tensión arterial y valoración cardiovascular integral.</li>
+                                        <li class="mb-2"><span class="check-clinico" aria-hidden="true">✓</span>Tamizajes de laboratorio según edad, antecedentes y criterio médico.</li>
+                                        <li><span class="check-clinico" aria-hidden="true">✓</span>Jornada gratuita de vacunación para adultos mayores (Viernes y Sábados, Piso 2).</li>
+                                    </ul>
+                                    <nav class="d-flex flex-wrap gap-2" aria-label="Opciones mayores de 40 años">
+                                        <a href="#citas" class="btn btn-medico btn-seleccionar-servicio" data-modalidad="consulta" data-servicio="Medicina General">Agendar chequeo preventivo</a>
+                                        <a href="#citas" class="btn btn-outline-medico btn-seleccionar-servicio" data-modalidad="vacunacion">Agendar vacunación (Vie/Sáb)</a>
+                                    </nav>
+                                </section>
+                                <aside class="col-md-5">
+                                    <section class="p-4 rounded-4 caja-destacada text-center">
+                                        <svg class="mb-2" viewBox="0 0 72 72" width="68" height="68" fill="none" aria-hidden="true">
+                                            <circle cx="36" cy="36" r="32" fill="var(--bg-tarjeta)" stroke="var(--borde-suave)" stroke-width="2"/>
+                                            <path d="M50 20C31.5 20 20 30.2 20 47c14.8 0 30-8 30-27z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2.4" stroke-linejoin="round"/>
+                                            <path d="M20 50.5c6.8-6.8 14.8-13.5 24-20.5" stroke="url(#colsaludTerracota)" stroke-width="2.8" stroke-linecap="round"/>
+                                        </svg>
+                                        <h4 class="h6 fw-bold text-primary">Acompañamiento continuo</h4>
+                                        <p class="small mb-0">Cada plan preventivo se ajusta individualmente a tu historia clínica y necesidades.</p>
+                                    </section>
+                                </aside>
+                            </section>
+                        </article>
+
+                    </section>
+                </section>
+            </section>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN SERVICIOS (TARJETAS GIRATORIAS 3D EN CSS PURO)
+             ===================================================================== -->
+        <section class="container py-5" id="servicios">
+
+            <header class="text-center mb-5">
+                <h2 class="fw-bold text-primary">Nuestros servicios médicos</h2>
+                <p class="text-muted">
+                    Consulta externa y apoyo diagnóstico disponibles de <strong>lunes a sábado</strong> (turnos de 20 minutos).
+                </p>
+            </header>
+
+            <ul class="row g-4 list-unstyled mb-0">
+
+                <!-- 1. MEDICINA GENERAL -->
+                <li class="col-md-6 col-lg-3">
+                    <input type="checkbox" id="flip-medicina" class="flip-toggle visually-hidden">
+
+                    <article class="flip-card h-100">
+                        <section class="flip-inner">
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-front">
+                                <img
+                                    src="https://media.istockphoto.com/id/888116714/es/foto/paciente-masculino-de-visitar-el-consultorio-del-m%C3%A9dico.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=YRm2Z-_7ICSBTh6utd99UchdFGczogei-Eq1VL7FDeI="
+                                    class="card-img-top rounded-3"
+                                    alt="Paciente en consulta de Medicina General">
+
+                                <section class="card-body d-flex flex-column justify-content-between px-1 pb-1">
+                                    <h3 class="h5 my-3 text-primary">Medicina General</h3>
+
+                                    <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Opciones Medicina General">
+                                        <a href="#citas"
+                                            class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                            data-modalidad="consulta"
+                                            data-servicio="Medicina General">
+                                            Solicitar cita
+                                        </a>
+                                        <label for="flip-medicina" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                    </nav>
+                                </section>
+                            </section>
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-back">
+                                <h3 class="h6 fw-bold text-primary mb-1">Medicina General • Piso 1</h3>
+                                <p class="small mb-2">
+                                    Atención médica integral para prevenir, diagnosticar y tratar enfermedades.
+                                </p>
+
+                                <section class="contenedor-tabla-horarios mb-2" tabindex="0" aria-label="Horarios Medicina General">
+                                    <table class="table table-sm table-striped table-bordered tabla-horarios mb-0">
+                                        <caption class="visually-hidden">Horarios de Medicina General</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Jornada (Turnos 20 min)</th>
+                                                <th scope="col">Disponibilidad</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Lun–Vie 07:00 AM - 09:00 AM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 09:00 AM - 12:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 12:00 PM - 02:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 02:00 PM - 05:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 05:00 PM - 07:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Sábados 07:00 AM - 01:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Domingos y Festivos</td><td><span class="badge bg-secondary">Cerrado</span></td></tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Acciones reverso Medicina General">
+                                    <a href="#citas"
+                                        class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                        data-modalidad="consulta"
+                                        data-servicio="Medicina General">
+                                        Solicitar cita
+                                    </a>
+                                    <label for="flip-medicina" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                </nav>
+                            </section>
+
+                        </section>
+                    </article>
+                </li>
+
+                <!-- 2. PEDIATRÍA -->
+                <li class="col-md-6 col-lg-3">
+                    <input type="checkbox" id="flip-pediatria" class="flip-toggle visually-hidden">
+
+                    <article class="flip-card h-100">
+                        <section class="flip-inner">
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-front">
+                                <img
+                                    src="https://media.istockphoto.com/id/1388254153/es/foto/foto-de-un-beb%C3%A9-sentado-en-el-regazo-de-su-madre-mientras-es-examinado-por-un-m%C3%A9dico.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=BnlL_Jg8h7n0trPI4jCOYliD_qTKmb5YaSjLJL6j5Uo="
+                                    class="card-img-top rounded-3"
+                                    alt="Bebé siendo examinado en consulta de Pediatría">
+
+                                <section class="card-body d-flex flex-column justify-content-between px-1 pb-1">
+                                    <h3 class="h5 my-3 text-primary">Pediatría</h3>
+
+                                    <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Opciones Pediatría">
+                                        <a href="#citas"
+                                            class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                            data-modalidad="consulta"
+                                            data-servicio="Pediatría">
+                                            Solicitar cita
+                                        </a>
+                                        <label for="flip-pediatria" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                    </nav>
+                                </section>
+                            </section>
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-back">
+                                <h3 class="h6 fw-bold text-primary mb-1">Pediatría • Piso 2</h3>
+                                <p class="small mb-2">
+                                    Atención especializada para el cuidado, crecimiento y desarrollo infantil.
+                                </p>
+
+                                <section class="contenedor-tabla-horarios mb-2" tabindex="0" aria-label="Horarios Pediatría">
+                                    <table class="table table-sm table-striped table-bordered tabla-horarios mb-0">
+                                        <caption class="visually-hidden">Horarios de Pediatría</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Jornada (Turnos 20 min)</th>
+                                                <th scope="col">Disponibilidad</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Lun–Vie 07:00 AM - 09:00 AM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 09:00 AM - 12:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 12:00 PM - 02:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 02:00 PM - 05:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 05:00 PM - 07:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Sábados 07:00 AM - 01:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Domingos y Festivos</td><td><span class="badge bg-secondary">Cerrado</span></td></tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Acciones reverso Pediatría">
+                                    <a href="#citas"
+                                        class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                        data-modalidad="consulta"
+                                        data-servicio="Pediatría">
+                                        Solicitar cita
+                                    </a>
+                                    <label for="flip-pediatria" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                </nav>
+                            </section>
+
+                        </section>
+                    </article>
+                </li>
+
+                <!-- 3. ODONTOLOGÍA -->
+                <li class="col-md-6 col-lg-3">
+                    <input type="checkbox" id="flip-odontologia" class="flip-toggle visually-hidden">
+
+                    <article class="flip-card h-100">
+                        <section class="flip-inner">
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-front">
+                                <img
+                                    src="https://media.istockphoto.com/id/2153871515/es/foto/dentista-realizando-un-chequeo-al-paciente.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=GRebG3OD8e5ocUeR5dVFSDBlY3tIMMDRa9mltJ9YDO0="
+                                    class="card-img-top rounded-3"
+                                    alt="Odontólogo realizando valoración bucal">
+
+                                <section class="card-body d-flex flex-column justify-content-between px-1 pb-1">
+                                    <h3 class="h5 my-3 text-primary">Odontología</h3>
+
+                                    <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Opciones Odontología">
+                                        <a href="#citas"
+                                            class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                            data-modalidad="consulta"
+                                            data-servicio="Odontología">
+                                            Solicitar cita
+                                        </a>
+                                        <label for="flip-odontologia" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                    </nav>
+                                </section>
+                            </section>
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-back">
+                                <h3 class="h6 fw-bold text-primary mb-1">Odontología • Piso 2</h3>
+                                <p class="small mb-2">
+                                    Prevención, profilaxis profesional y cuidado integral de tu salud oral.
+                                </p>
+
+                                <section class="contenedor-tabla-horarios mb-2" tabindex="0" aria-label="Horarios Odontología">
+                                    <table class="table table-sm table-striped table-bordered tabla-horarios mb-0">
+                                        <caption class="visually-hidden">Horarios de Odontología</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Jornada (Turnos 20 min)</th>
+                                                <th scope="col">Disponibilidad</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Lun–Vie 07:00 AM - 09:00 AM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 09:00 AM - 12:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 12:00 PM - 02:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 02:00 PM - 05:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 05:00 PM - 07:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Sábados 07:00 AM - 01:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Domingos y Festivos</td><td><span class="badge bg-secondary">Cerrado</span></td></tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Acciones reverso Odontología">
+                                    <a href="#citas"
+                                        class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                        data-modalidad="consulta"
+                                        data-servicio="Odontología">
+                                        Solicitar cita
+                                    </a>
+                                    <label for="flip-odontologia" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                </nav>
+                            </section>
+
+                        </section>
+                    </article>
+                </li>
+
+                <!-- 4. LABORATORIO CLÍNICO -->
+                <li class="col-md-6 col-lg-3">
+                    <input type="checkbox" id="flip-laboratorio" class="flip-toggle visually-hidden">
+
+                    <article class="flip-card h-100">
+                        <section class="flip-inner">
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-front">
+                                <img
+                                    src="https://media.istockphoto.com/id/2104492029/es/foto/una-mujer-con-una-bata-de-laboratorio-est%C3%A1-usando-un-microscopio-para-examinar-una-muestra.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=XQ3t-ZynTPTrRRAh6XaqqDyFJhwoJubFpddvttJdT_o="
+                                    class="card-img-top rounded-3"
+                                    alt="Profesional analizando muestras en Laboratorio Clínico">
+
+                                <section class="card-body d-flex flex-column justify-content-between px-1 pb-1">
+                                    <h3 class="h5 my-3 text-primary">Laboratorio Clínico</h3>
+
+                                    <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Opciones Laboratorio Clínico">
+                                        <a href="#citas"
+                                            class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                            data-modalidad="consulta"
+                                            data-servicio="Laboratorio Clínico">
+                                            Solicitar cita
+                                        </a>
+                                        <label for="flip-laboratorio" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                    </nav>
+                                </section>
+                            </section>
+
+                            <section class="card p-3 text-center tarjeta-servicio flip-face flip-back">
+                                <h3 class="h6 fw-bold text-primary mb-1">Laboratorio • Piso 1</h3>
+                                <p class="small mb-2">
+                                    Toma de muestras y análisis clínicos confiables para apoyar tu diagnóstico.
+                                </p>
+
+                                <section class="contenedor-tabla-horarios mb-2" tabindex="0" aria-label="Horarios Laboratorio Clínico">
+                                    <table class="table table-sm table-striped table-bordered tabla-horarios mb-0">
+                                        <caption class="visually-hidden">Horarios de Laboratorio Clínico</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Jornada (Turnos 20 min)</th>
+                                                <th scope="col">Disponibilidad</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Lun–Vie 07:00 AM - 11:00 AM (Ayunas)</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 11:00 AM - 02:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 02:00 PM - 05:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Lun–Vie 05:00 PM - 07:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Sábados 07:00 AM - 01:00 PM</td><td><span class="badge bg-success">Disponible</span></td></tr>
+                                            <tr><td>Domingos y Festivos</td><td><span class="badge bg-secondary">Cerrado</span></td></tr>
+                                        </tbody>
+                                    </table>
+                                </section>
+
+                                <nav class="d-flex flex-wrap justify-content-center gap-2 mt-auto" aria-label="Acciones reverso Laboratorio Clínico">
+                                    <a href="#citas"
+                                        class="btn btn-outline-medico btn-sm btn-seleccionar-servicio"
+                                        data-modalidad="consulta"
+                                        data-servicio="Laboratorio Clínico">
+                                        Solicitar cita
+                                    </a>
+                                    <label for="flip-laboratorio" class="btn btn-medico btn-sm btn-flip-info"></label>
+                                </nav>
+                            </section>
+
+                        </section>
+                    </article>
+                </li>
+
+            </ul>
+
+            <aside class="alert alert-success rounded-4 mt-4 mb-3 d-flex align-items-center gap-2" role="note">
+                <svg viewBox="0 0 26 26" width="24" height="24" fill="none" aria-hidden="true">
+                    <circle cx="13" cy="13" r="10.5" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.8"/>
+                    <path d="M13 11.5v5.5M13 8.5h.01" stroke="#d15637" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span><strong>Nota de horarios:</strong> Las citas médicas generales, pediatría, odontología y laboratorio se atienden de <strong>lunes a viernes (7:00 a. m. – 7:00 p. m.)</strong> y <strong>sábados (7:00 a. m. – 1:00 p. m.)</strong>. La <strong>Jornada Gratuita de Vacunación</strong> funciona exclusivamente <strong>viernes y sábados de 7:30 a. m. a 4:00 p. m.</strong> en el Piso 2.</span>
+            </aside>
+
+            <!-- Habilitación REPS y transparencia normativa colombiana -->
+            <section class="card p-4" aria-label="Información regulatoria de servicios y modalidades">
+                <h3 class="h6 fw-bold text-primary mb-2 d-flex align-items-center gap-2">
+                    <svg viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+                        <path d="M14 2l3 2.5 4-.3 1.2 3.7 3.4 2-1.3 3.9 1.3 3.9-3.4 2-1.2 3.7-4-.3-3 2.5-3-2.5-4 .3-1.2-3.7-3.4-2 1.3-3.9-1.3-3.9 3.4-2 1.2-3.7 4 .3L14 2z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.7" stroke-linejoin="round"/>
+                        <path d="M10.2 14l2.5 2.5 5.2-5" stroke="#d15637" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Habilitación de servicios, modalidades y condiciones de atención</span>
+                </h3>
+                <ul class="small mb-0">
+                    <li>
+                        <strong>Habilitación REPS (Resolución 3100 de 2019):</strong> Los servicios aquí informados corresponden únicamente a los inscritos y habilitados ante la Secretaría de Salud competente bajo el Código REPS <strong>[Registrar Código REPS]</strong>.
+                    </li>
+                    <li>
+                        <strong>Telesalud y Telemedicina (Resolución 1644 de 2026):</strong> Las actividades de orientación general en este sitio web no constituyen consulta médica ni reemplazan la atención presencial o de telemedicina habilitada.
+                    </li>
+                    <li>
+                        <strong>Información al consumidor y ética médica (Ley 1480 de 2011 y Ley 23 de 1981):</strong> Los resultados clínicos dependen de la valoración individual de cada paciente. Para servicios adquiridos por medios no presenciales aplica el derecho de retracto dentro de los cinco (5) días hábiles siguientes.
+                    </li>
+                </ul>
+            </section>
+
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN NOSOTROS, PILARES Y ATENCIÓN AL USUARIO
+             ===================================================================== -->
+        <section class="seccion-alterna py-5" id="nosotros">
+            <section class="container">
+
+                <header class="text-center mb-5">
+                    <h2 class="fw-bold text-primary">Conócenos</h2>
+                    <p class="text-muted">
+                        Nuestro compromiso es cuidar de ti y de tu familia en Colombia.
+                    </p>
+                </header>
+
+                <section class="row g-4">
+                    <article class="col-md-6">
+                        <section class="card h-100 p-4">
+                            <h3 class="h4 text-primary">Nuestra misión</h3>
+                            <p class="mb-0">
+                                Brindar atención médica integral, cercana y accesible, centrada en el bienestar humano de cada paciente y su familia.
+                            </p>
+                        </section>
+                    </article>
+
+                    <article class="col-md-6">
+                        <section class="card h-100 p-4">
+                            <h3 class="h4 text-primary">Nuestros valores</h3>
+                            <ul class="mb-0">
+                                <li>Respeto, calidez y empatía en cada consulta.</li>
+                                <li>Inclusión y accesibilidad universal para todos.</li>
+                                <li>Confidencialidad y reserva estricta de la historia clínica (Ley 23 de 1981 y Res. 1995 de 1999).</li>
+                            </ul>
+                        </section>
+                    </article>
+                </section>
+
+                <!-- Rejilla de 3 pilares con ilustraciones SVG originales de ColSalud -->
+                <section class="rejilla-valores mt-4" aria-label="Razones para elegir Centro Clínico ColSalud &amp; Bienestar">
+                    <article class="card h-100 text-center p-4">
+                        <span class="icono-valor mx-auto mb-3" aria-hidden="true">
+                            <!-- SVG 1: Manos acogiendo el corazón clínico bicolor -->
+                            <svg viewBox="0 0 56 56" width="46" height="46" fill="none">
+                                <path d="M28 31s-9.2-5.8-9.2-12.2a5.3 5.3 0 019.2-3.7 5.3 5.3 0 019.2 3.7C37.2 25.2 28 31 28 31z" fill="url(#colsaludArena)" stroke="url(#colsaludTerracota)" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M28 20.5v5.5M25.2 23.2h5.6" stroke="#0b5e4a" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M10 32.5c3 6 9 9.5 18 9.5s15-3.5 18-9.5" stroke="#0b5e4a" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M13.8 28l-3.8 4.6M42.2 28l3.8 4.6" stroke="#0b5e4a" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <h3 class="h5 text-primary">Atención humanizada</h3>
+                        <p class="mb-0">
+                            Escuchamos tus inquietudes con tiempo suficiente, claridad y acompañamiento continuo.
+                        </p>
+                    </article>
+
+                    <article class="card h-100 text-center p-4">
+                        <span class="icono-valor mx-auto mb-3" aria-hidden="true">
+                            <!-- SVG 2: Accesibilidad universal con anillo botánico -->
+                            <svg viewBox="0 0 56 56" width="46" height="46" fill="none">
+                                <circle cx="28" cy="28" r="19.5" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2.2"/>
+                                <circle cx="28" cy="18.5" r="3.1" fill="url(#colsaludTerracota)"/>
+                                <path d="M18.5 25.2h19M28 25.2v8.2M28 33.4l-5.2 7.6M28 33.4l5.2 7.6" stroke="#0b5e4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <h3 class="h5 text-primary">Inclusión real</h3>
+                        <p class="mb-0">
+                            Instalaciones físicas y canales digitales accesibles bajo estándares WCAG 2.2 / NTC 5854.
+                        </p>
+                    </article>
+
+                    <article class="card h-100 text-center p-4">
+                        <span class="icono-valor mx-auto mb-3" aria-hidden="true">
+                            <!-- SVG 3: Escudo clínico con candado de privacidad -->
+                            <svg viewBox="0 0 56 56" width="46" height="46" fill="none">
+                                <path d="M28 9l15 6.4v11.6c0 9.5-6.4 17.7-15 20.2-8.6-2.5-15-10.7-15-20.2V15.4L28 9z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2.2" stroke-linejoin="round"/>
+                                <rect x="22" y="27" width="12" height="9.5" rx="2.3" fill="#ffffff" stroke="url(#colsaludTerracota)" stroke-width="2.2"/>
+                                <path d="M25 27v-3a3 3 0 016 0v3" stroke="url(#colsaludTerracota)" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle cx="28" cy="31.8" r="1.2" fill="#0b5e4a"/>
+                            </svg>
+                        </span>
+                        <h3 class="h5 text-primary">Tus datos protegidos</h3>
+                        <p class="mb-0">
+                            Custodiamos tu información personal y médica bajo protocolos estrictos de seguridad.
+                        </p>
+                    </article>
+                </section>
+
+                <!-- Derechos del paciente, SIAU y PQRSD -->
+                <section class="card p-4 mt-5" id="derechos-atencion" aria-label="Derechos de los pacientes y atención al usuario">
+                    <header class="mb-3">
+                        <h3 class="h4 fw-bold mb-1 text-primary">Derechos de los pacientes, SIAU y PQRSD</h3>
+                        <p class="text-muted small mb-0">
+                            En cumplimiento de la Resolución 229 de 2020 del Ministerio de Salud y la Circular Única de la Superintendencia Nacional de Salud, ponemos a tu disposición nuestros canales de participación.
+                        </p>
+                    </header>
+
+                    <section class="row g-3">
+                        <article class="col-md-4">
+                            <section class="border rounded-4 p-3 h-100">
+                                <h4 class="h6 fw-bold text-primary">Carta de Derechos y Deberes</h4>
+                                <p class="small text-muted">
+                                    Consulta tus derechos a recibir atención oportuna, digna, confidencial e informada.
+                                </p>
+                                <a href="#modalDerechosDeberes" class="btn btn-outline-medico btn-sm" data-bs-toggle="modal" data-bs-target="#modalDerechosDeberes">
+                                    Ver Carta de Derechos
+                                </a>
+                            </section>
+                        </article>
+
+                        <article class="col-md-4">
+                            <section class="border rounded-4 p-3 h-100">
+                                <h4 class="h6 fw-bold text-primary">Atención al Usuario (SIAU) y PQRSD</h4>
+                                <p class="small text-muted">
+                                    Radica peticiones, quejas, reclamos, sugerencias o denuncias con respuesta oportuna.
+                                </p>
+                                <a href="mailto:siau@colsaludbienestar.com?subject=Radicacion%20PQRSD" class="btn btn-outline-medico btn-sm">
+                                    Radicar PQRSD
+                                </a>
+                            </section>
+                        </article>
+
+                        <article class="col-md-4">
+                            <section class="border rounded-4 p-3 h-100">
+                                <h4 class="h6 fw-bold text-primary">Transparencia e Información Pública</h4>
+                                <p class="small text-muted">
+                                    Conoce nuestra política de protección de datos personales y canales de control.
+                                </p>
+                                <a href="#modalPoliticaDatos" class="btn btn-outline-medico btn-sm" data-bs-toggle="modal" data-bs-target="#modalPoliticaDatos">
+                                    Ver información legal
+                                </a>
+                            </section>
+                        </article>
+                    </section>
+                </section>
+
+                <!-- Preguntas frecuentes -->
+                <section class="mt-5">
+                    <h3 class="text-center mb-4 text-primary">Preguntas frecuentes</h3>
+
+                    <section class="accordion" id="faq">
+
+                        <article class="accordion-item">
+                            <h4 class="accordion-header">
+                                <button class="accordion-button"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#f0"
+                                    aria-expanded="true"
+                                    aria-controls="f0">
+                                    ¿Cuál es la diferencia entre agendar una consulta médica y un turno de vacunación?
+                                </button>
+                            </h4>
+
+                            <section id="f0"
+                                class="accordion-collapse collapse show"
+                                data-bs-parent="#faq">
+                                <p class="accordion-body mb-0">
+                                    Las <strong>consultas médicas y de apoyo diagnóstico</strong> (Medicina General, Pediatría, Odontología y Laboratorio Clínico) se agendan de <strong>lunes a viernes de 7:00 a. m. a 7:00 p. m.</strong> y <strong>sábados de 7:00 a. m. a 1:00 p. m.</strong> Por su parte, la <strong>Jornada Gratuita de Vacunación</strong> opera exclusivamente los <strong>viernes y sábados de 7:30 a. m. a 4:00 p. m.</strong> en el <strong>Piso 2 — Ala Norte</strong>.
+                                </p>
+                            </section>
+                        </article>
+
+                        <article class="accordion-item">
+                            <h4 class="accordion-header">
+                                <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#f1"
+                                    aria-expanded="false"
+                                    aria-controls="f1">
+                                    ¿Qué documentos debo llevar el día de mi cita o vacunación?
+                                </button>
+                            </h4>
+
+                            <section id="f1"
+                                class="accordion-collapse collapse"
+                                data-bs-parent="#faq">
+                                <p class="accordion-body mb-0">
+                                    Presenta tu documento de identidad vigente, el carné de vacunación (en caso de inmunización) y la orden médica si aplica. Los menores de edad deben acudir acompañados por su padre, madre o representante legal.
+                                </p>
+                            </section>
+                        </article>
+
+                        <article class="accordion-item">
+                            <h4 class="accordion-header">
+                                <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#f2"
+                                    aria-expanded="false"
+                                    aria-controls="f2">
+                                    ¿Cómo solicito copia de mi historia clínica o resultados?
+                                </button>
+                            </h4>
+
+                            <section id="f2"
+                                class="accordion-collapse collapse"
+                                data-bs-parent="#faq">
+                                <p class="accordion-body mb-0">
+                                    Por reserva legal (Ley 23 de 1981 y Resolución 1995 de 1999), la historia clínica y resultados diagnósticos se gestionan exclusivamente mediante el Portal de Pacientes autenticado o presencialmente acreditando identidad.
+                                </p>
+                            </section>
+                        </article>
+
+                    </section>
+                </section>
+
+            </section>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN CITAS: SEPARACIÓN ENTRE CONSULTA EXTERNA Y VACUNACIÓN
+             ===================================================================== -->
+        <section class="container py-5" id="citas">
+
+            <header class="text-center mb-5">
+                <h2 class="fw-bold text-primary">Agenda tu cita o turno de vacunación</h2>
+                <p class="text-muted">
+                    Selecciona primero el tipo de atención para habilitar los días y horarios oficiales correspondientes.
+                </p>
+            </header>
+
+            <!-- Video tutorial accesible -->
+            <article class="card tutorial-card p-4 mb-5">
+                <section class="row g-4 align-items-center">
+                    <section class="col-lg-5">
+                        <span class="badge badge-terracota mb-2 d-inline-flex align-items-center gap-1">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"/>
+                                <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor"/>
+                            </svg>
+                            <span>Guía para pacientes</span>
+                        </span>
+                        <h3 class="h4 text-primary">Video tutorial: ¿Cómo agendar tu cita?</h3>
+                        <p class="text-muted">
+                            Mira este breve video explicativo para solicitar tu consulta médica o vacunación en línea de forma rápida y segura.
+                        </p>
+
+                        <details class="guia-textual mt-3">
+                            <summary class="fw-semibold text-primary">
+                                Ver pasos en texto
+                            </summary>
+                            <ol class="mt-2 mb-0 small">
+                                <li>Elige entre <strong>Consulta Médica / Laboratorio (Lunes a Sábado)</strong> o <strong>Jornada Gratuita de Vacunación (Solo Viernes y Sábados)</strong>.</li>
+                                <li>Selecciona la especialidad (si es consulta externa), la fecha habilitada y la hora disponible.</li>
+                                <li>Indica si el paciente es mayor o menor de edad y completa tus datos de contacto.</li>
+                                <li>Otorga tu autorización de tratamiento de datos personales y pulsa <strong>Confirmar solicitud</strong>.</li>
+                            </ol>
+                        </details>
+                    </section>
+
+                    <figure class="col-lg-7 mb-0">
+                        <section class="ratio ratio-16x9 rounded-4 overflow-hidden border shadow-sm bg-dark">
+                            <video
+                                controls
+                                preload="metadata"
+                                poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'><rect width='800' height='450' fill='%230b5e4a'/><circle cx='400' cy='195' r='48' fill='%23d15637'/><polygon points='388,173 388,217 424,195' fill='%23ffffff'/><text x='400' y='285' font-family='Arial, sans-serif' font-size='22' fill='%23ffffff' text-anchor='middle'>Tutorial: ¿Cómo agendar tu cita en ColSalud?</text><text x='400' y='318' font-family='Arial, sans-serif' font-size='15' fill='%23e1e7e3' text-anchor='middle'>Haz clic para reproducir la guía paso a paso</text></svg>"
+                                aria-label="Video tutorial paso a paso para agendar una cita médica en Centro Clínico ColSalud &amp; Bienestar">
+                                <source src="media/Grabacion_pasos_s_c.mp4" type="video/mp4">
+                                <track kind="captions" src="media/subtitulos-es.vtt" srclang="es" label="Español" default>
+                                Tu navegador no admite la reproducción de video. Consulta los pasos en texto a la izquierda.
+                            </video>
+                        </section>
+                    </figure>
+                </section>
+            </article>
+
+            <section class="row g-4" id="contacto">
+
+                <!-- Formulario principal de agendamiento -->
+                <section class="col-lg-8">
+
+                    <form id="formCita" class="card p-4" novalidate>
+
+                        <!-- PASO 1: SELECCIÓN DE MODALIDAD DE ATENCIÓN -->
+                        <fieldset class="mb-4">
+                            <legend class="h5 mb-3 fw-bold text-primary">1. Selecciona el tipo de atención</legend>
+
+                            <section class="row g-3">
+                                <section class="col-md-6">
+                                    <input class="btn-check" type="radio" name="modalidadAtencion" id="modalidadConsulta" value="consulta" checked>
+                                    <label class="card-modalidad h-100 p-3 rounded-4 d-block" for="modalidadConsulta">
+                                        <span class="d-flex align-items-center gap-2 mb-1">
+                                            <svg viewBox="0 0 30 30" width="26" height="26" fill="none" aria-hidden="true">
+                                                <path d="M8.5 4.5v6.5a5.2 5.2 0 0010.4 0V4.5" stroke="#0b5e4a" stroke-width="2" stroke-linecap="round"/>
+                                                <path d="M13.7 16.2v3.8a4.8 4.8 0 009.6 0v-3.2" stroke="#0b5e4a" stroke-width="2" stroke-linecap="round"/>
+                                                <circle cx="23.3" cy="14" r="2.6" fill="url(#colsaludTerracota)"/>
+                                            </svg>
+                                            <strong class="text-primary">Consulta Médica / Laboratorio</strong>
+                                        </span>
+                                        <span class="d-block small text-muted">
+                                            Medicina General, Pediatría, Odontología o Laboratorio Clínico.<br>
+                                            <strong>Días:</strong> Lunes a Sábado (Lun–Vie 7:00 a. m. – 7:00 p. m. | Sáb 7:00 a. m. – 1:00 p. m.).
+                                        </span>
+                                    </label>
+                                </section>
+
+                                <section class="col-md-6">
+                                    <input class="btn-check" type="radio" name="modalidadAtencion" id="modalidadVacunacion" value="vacunacion">
+                                    <label class="card-modalidad h-100 p-3 rounded-4 d-block" for="modalidadVacunacion">
+                                        <span class="d-flex align-items-center gap-2 mb-1">
+                                            <svg viewBox="0 0 30 30" width="26" height="26" fill="none" aria-hidden="true">
+                                                <path d="M15 3l9.5 4v7.2c0 6-4 11.2-9.5 12.8-5.5-1.6-9.5-6.8-9.5-12.8V7L15 3z" fill="url(#colsaludArena)" stroke="url(#colsaludTerracota)" stroke-width="1.9"/>
+                                                <path d="M15 9.5v8.5M10.8 13.8h8.4" stroke="#0b5e4a" stroke-width="2.2" stroke-linecap="round"/>
+                                            </svg>
+                                            <strong class="text-primary">Centro de Vacunación Gratuita</strong>
+                                        </span>
+                                        <span class="d-block small text-muted">
+                                            Sala de Vacunación e Inmunización (Piso 2 — Ala Norte).<br>
+                                            <strong>Días:</strong> Únicamente <strong>Viernes y Sábados</strong> (7:30 a. m. – 4:00 p. m.).
+                                        </span>
+                                    </label>
+                                </section>
+                            </section>
+
+                            <!-- Banner informativo dinámico de la modalidad activa -->
+                            <aside id="avisoModalidadCita" class="alert alert-success rounded-4 mt-3 mb-0 small" role="status">
+                                <strong>Consulta Externa Habilitada:</strong> Puedes elegir cualquier día de <strong>Lunes a Sábado</strong>. De lunes a viernes atendemos de 7:00 a. m. a 7:00 p. m. y los sábados de 7:00 a. m. a 1:00 p. m. (Domingos cerrado).
+                            </aside>
+                        </fieldset>
+
+                        <!-- PASO 2: SERVICIO, FECHA Y HORA -->
+                        <fieldset class="mb-4">
+                            <legend class="h5 mb-3 fw-bold text-primary">2. Servicio, fecha y horario</legend>
+
+                            <!-- Especialidad (visible para Consulta Externa) -->
+                            <p id="grupoEspecialidad" class="mb-3">
+                                <label for="esp" class="form-label">
+                                    Especialidad o servicio diagnóstico
+                                </label>
+
+                                <select class="form-select" id="esp" required>
+                                    <option value="">Selecciona una especialidad</option>
+                                    <option value="Medicina General">Medicina General (Piso 1)</option>
+                                    <option value="Pediatría">Pediatría (Piso 2 — Ala Sur)</option>
+                                    <option value="Odontología">Odontología (Piso 2 — Ala Sur)</option>
+                                    <option value="Laboratorio Clínico">Laboratorio Clínico (Piso 1)</option>
+                                </select>
+
+                                <span class="invalid-feedback">
+                                    Por favor, selecciona una especialidad médica o de laboratorio.
+                                </span>
+                            </p>
+
+                            <section class="row g-3">
+                                <section class="col-md-6">
+                                    <label for="fecha" class="form-label">
+                                        Fecha de atención
+                                    </label>
+
+                                    <input type="date"
+                                        class="form-control"
+                                        id="fecha"
+                                        aria-describedby="ayudaFecha"
+                                        required>
+
+                                    <span id="ayudaFecha" class="form-text d-block">
+                                        Habilitado de lunes a sábado (domingos cerrado).
+                                    </span>
+
+                                    <span id="errorFecha" class="invalid-feedback">
+                                        Por favor, selecciona una fecha válida.
+                                    </span>
+
+                                    <button type="button" id="btnSugerirDiaVacuna" class="btn btn-sm btn-outline-medico mt-2 d-none">
+                                        Seleccionar próximo viernes o sábado disponible
+                                    </button>
+                                </section>
+
+                                <section class="col-md-6">
+                                    <label for="horaCita" class="form-label">
+                                        Hora disponible (turnos de 20 min)
+                                    </label>
+
+                                    <select class="form-select" id="horaCita" aria-describedby="ayudaHora" required>
+                                        <option value="">Selecciona primero una fecha válida</option>
+                                    </select>
+
+                                    <span id="ayudaHora" class="form-text d-block">
+                                        Los horarios se ajustan automáticamente según el día y servicio.
+                                    </span>
+
+                                    <span class="invalid-feedback">
+                                        Por favor, selecciona una franja horaria disponible.
+                                    </span>
+                                </section>
+                            </section>
+                        </fieldset>
+
+                        <!-- PASO 3: DATOS DEL PACIENTE -->
+                        <fieldset>
+                            <legend class="h5 mb-3 fw-bold text-primary">3. Datos del paciente</legend>
+
+                            <!-- Protección de menores de edad -->
+                            <fieldset class="mb-3 border rounded-4 p-3">
+                                <legend class="form-label fs-6 fw-semibold mb-2 text-primary">Titular de la atención</legend>
+                                <p class="form-check mb-1">
+                                    <input class="form-check-input" type="radio" name="tipoPaciente" id="pacienteAdulto" value="adulto" checked>
+                                    <label class="form-check-label" for="pacienteAdulto">
+                                        Paciente mayor de edad
+                                    </label>
+                                </p>
+                                <p class="form-check mb-0">
+                                    <input class="form-check-input" type="radio" name="tipoPaciente" id="pacienteMenor" value="menor">
+                                    <label class="form-check-label" for="pacienteMenor">
+                                        Paciente menor de edad (niño, niña o adolescente — requiere autorización verificable de padre, madre o representante legal)
+                                    </label>
+                                </p>
+                            </fieldset>
+
+                            <!-- Campo condicional representante legal -->
+                            <p id="bloqueRepresentante" class="mb-3 d-none">
+                                <label for="representante" class="form-label">
+                                    Nombre completo del padre, madre o representante legal
+                                </label>
+                                <input type="text"
+                                    class="form-control"
+                                    id="representante"
+                                    autocomplete="name"
+                                    placeholder="Requerido cuando el paciente es menor de edad">
+                                <span class="invalid-feedback">
+                                    Por favor, ingresa el nombre del padre, madre o representante legal.
+                                </span>
+                            </p>
+
+                            <p class="mb-3">
+                                <label for="nombre" class="form-label">
+                                    Nombre completo del paciente
+                                </label>
+
+                                <input type="text"
+                                    class="form-control"
+                                    id="nombre"
+                                    autocomplete="name"
+                                    placeholder="Ingresa nombres y apellidos completos"
+                                    required>
+
+                                <span class="invalid-feedback">
+                                    Por favor, ingresa el nombre completo.
+                                </span>
+                            </p>
+
+                            <section class="row g-3 mb-3">
+                                <section class="col-md-6">
+                                    <label for="correo" class="form-label">
+                                        Correo electrónico
+                                    </label>
+
+                                    <input type="email"
+                                        class="form-control"
+                                        id="correo"
+                                        autocomplete="email"
+                                        placeholder="ejemplo@correo.com"
+                                        required>
+
+                                    <span class="invalid-feedback">
+                                        Por favor, ingresa un correo electrónico válido.
+                                    </span>
+                                </section>
+
+                                <section class="col-md-6">
+                                    <label for="tel" class="form-label">
+                                        Teléfono de contacto
+                                    </label>
+
+                                    <input type="tel"
+                                        class="form-control"
+                                        id="tel"
+                                        autocomplete="tel"
+                                        placeholder="Ej. +57 310 555 0199"
+                                        pattern="[0-9 +()-]{7,15}"
+                                        aria-describedby="ayudaTelefono"
+                                        required>
+
+                                    <span class="invalid-feedback">
+                                        Por favor, ingresa un número de teléfono válido (7 a 15 dígitos).
+                                    </span>
+                                </section>
+                            </section>
+
+                            <p id="ayudaTelefono" class="form-text mt-n2 mb-3">
+                                Uso exclusivo para confirmación administrativa. No se envían historias clínicas ni diagnósticos por WhatsApp o redes sociales (Resolución 1644 de 2026).
+                            </p>
+
+                            <!-- Adjuntar orden médica o carné -->
+                            <p class="mb-3">
+                                <label for="ordenMedica" class="form-label">
+                                    Orden médica o carné de vacunación (opcional, PDF o imagen)
+                                </label>
+                                <input type="file"
+                                    class="form-control"
+                                    id="ordenMedica"
+                                    accept=".pdf,image/*"
+                                    aria-describedby="ayudaArchivo">
+                                <span id="ayudaArchivo" class="form-text">
+                                    Opcional: adjunta tu orden médica o carné PAI para agilizar la admisión. No subas historias clínicas completas.
+                                </span>
+                            </p>
+
+                            <!-- Motivo breve -->
+                            <p class="mb-3">
+                                <label for="motivo" class="form-label">
+                                    Observación administrativa (opcional)
+                                </label>
+
+                                <textarea class="form-control"
+                                    id="motivo"
+                                    rows="2"
+                                    maxlength="200"
+                                    aria-describedby="ayudaMotivo"
+                                    placeholder="Ej. Primera vez, control periódico, refuerzo de vacunación"></textarea>
+
+                                <span id="ayudaMotivo" class="form-text">
+                                    Por tu privacidad y reserva legal (Ley 23 de 1981 y Res. 1995 de 1999), no incluyas síntomas detallados ni diagnósticos en este campo.
+                                </span>
+                            </p>
+
+                            <!-- Autorización de datos personales -->
+                            <p class="form-check mb-4">
+                                <input class="form-check-input"
+                                    type="checkbox"
+                                    id="acepto"
+                                    required>
+
+                                <label class="form-check-label" for="acepto">
+                                    Otorgo autorización previa, expresa e informada para el tratamiento de mis datos personales y datos sensibles relacionados con la gestión de salud (o los del menor de edad representado), de conformidad con la
+                                    <a href="#modalPoliticaDatos"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalPoliticaDatos">
+                                        Política de Tratamiento de Datos Personales
+                                    </a>
+                                    y la
+                                    <a href="#modalPoliticaCookies"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalPoliticaCookies">
+                                        Política de Cookies
+                                    </a>.
+                                </label>
+
+                                <span class="invalid-feedback">
+                                    Debes otorgar tu autorización expresa para continuar.
+                                </span>
+                            </p>
+
+                            <button type="submit" class="btn btn-medico btn-lg d-inline-flex align-items-center gap-2">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="17" rx="4"/>
+                                    <path d="M8 2.5v3M16 2.5v3M3 9.5h18M9 14.5l2 2 4-4"/>
+                                </svg>
+                                <span>Confirmar solicitud de cita</span>
+                            </button>
+
+                            <span id="estado"
+                                class="visually-hidden"
+                                role="status"
+                                aria-live="polite"></span>
+
+                        </fieldset>
+                    </form>
+                </section>
+
+                <!-- Tarjeta lateral con información de sede, pisos y horarios -->
+                <aside class="col-lg-4">
+                    <section class="card p-4 h-100">
+
+                        <h3 class="h4 mb-2 text-primary">Sede e instalaciones</h3>
+
+                        <p class="text-muted mb-4">
+                            Canales oficiales para orientación administrativa y atención presencial.
+                        </p>
+
+                        <ul class="list-unstyled mb-0">
+                            <!-- Ubicación por pisos -->
+                            <li class="contacto-item">
+                                <span class="contacto-icono" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+                                        <path d="M16 29s-8.5-7-8.5-14a8.5 8.5 0 1117 0C24.5 22 16 29 16 29z" fill="url(#colsaludArena)" stroke="url(#colsaludTerracota)" stroke-width="2"/>
+                                        <path d="M16 11.5v6.5M12.8 14.8h6.4" stroke="#0b5e4a" stroke-width="2.3" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                <address class="mb-0">
+                                    <strong class="d-block h6 mb-1 fw-bold text-primary">Ubicación e Instalaciones</strong>
+                                    Av. Salud y Bienestar #450, Edificio Médico Central, Bogotá, Colombia.<br>
+                                    <span class="small text-muted d-block mt-1">
+                                        • <strong>Piso 1:</strong> Recepción Principal, Medicina General y Laboratorio Clínico.<br>
+                                        • <strong>Piso 2 (Ala Norte):</strong> Sala de Vacunación e Inmunización.<br>
+                                        • <strong>Piso 2 (Ala Sur):</strong> Pediatría y Odontología.
+                                    </span>
+                                </address>
+                            </li>
+
+                            <!-- Horarios diferenciados -->
+                            <li class="contacto-item">
+                                <span class="contacto-icono" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+                                        <circle cx="16" cy="16" r="11.5" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2"/>
+                                        <path d="M16 9.5V16l4.2 2.6" stroke="url(#colsaludTerracota)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <section>
+                                    <h4 class="h6 mb-1 fw-bold text-primary">Horarios Oficiales</h4>
+                                    <p class="mb-0 small">
+                                        <strong>Consulta Externa y Laboratorio:</strong><br>
+                                        Lunes a Viernes: 7:00 a. m. – 7:00 p. m.<br>
+                                        Sábados: 7:00 a. m. – 1:00 p. m.<br>
+                                        <strong class="text-terracota d-inline-block mt-1">Centro de Vacunación Gratuita:</strong><br>
+                                        Únicamente Viernes y Sábados: 7:30 a. m. – 4:00 p. m.<br>
+                                        <em>(Domingos y festivos cerrado).</em>
+                                    </p>
+                                </section>
+                            </li>
+
+                            <!-- Teléfonos -->
+                            <li class="contacto-item">
+                                <span class="contacto-icono" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+                                        <path d="M7.5 9.5c0 9.5 7.5 17 17 17l2.8-2.8c.7-.7.7-1.8 0-2.4l-3.6-3.6c-.7-.7-1.8-.7-2.4 0l-1.7 1.7c-3-1.5-5.3-3.8-6.8-6.8l1.7-1.7c.7-.7.7-1.8 0-2.4L11 6.7c-.7-.7-1.8-.7-2.4 0L7.5 9.5z" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.9" stroke-linejoin="round"/>
+                                        <path d="M19 8.5a4.5 4.5 0 014.5 4.5" stroke="url(#colsaludTerracota)" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                <section>
+                                    <h4 class="h6 mb-1 fw-bold text-primary">Línea de Citas y Orientación</h4>
+                                    <p class="mb-0">
+                                        +57 (601) 555-0192<br>
+                                        +57 310 555 0199
+                                        <span class="d-block small text-muted mt-1">
+                                            Canal exclusivo de agendamiento. No válido para envío de historia clínica (Res. 1644 de 2026).
+                                        </span>
+                                    </p>
+                                </section>
+                            </li>
+
+                            <!-- Correos -->
+                            <li class="contacto-item mb-0">
+                                <span class="contacto-icono" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+                                        <rect x="4" y="7.5" width="24" height="17" rx="4" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="1.9"/>
+                                        <path d="M6 9.8L16 17l10-7.2" stroke="url(#colsaludTerracota)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <section>
+                                    <h4 class="h6 mb-1 fw-bold text-primary">Correos Institucionales</h4>
+                                    <p class="mb-0">
+                                        Citas: <a href="mailto:citas@colsaludbienestar.com">citas@colsaludbienestar.com</a><br>
+                                        SIAU / PQRSD: <a href="mailto:siau@colsaludbienestar.com">siau@colsaludbienestar.com</a>
+                                    </p>
+                                </section>
+                            </li>
+                        </ul>
+
+                    </section>
+                </aside>
+
+            </section>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         CUADRO FLOTANTE DE CONFIRMACIÓN DE CITA AGENDADA
+         ===================================================================== -->
+    <aside id="notificacionFlotante"
+        class="notificacion-overlay d-none"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloNotificacion">
+
+        <article class="notificacion-card shadow-lg">
+            <header class="d-flex justify-content-between align-items-start mb-3">
+                <span class="d-flex align-items-center gap-2">
+                    <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="18" r="15" fill="url(#colsaludMenta)" stroke="#0b5e4a" stroke-width="2"/>
+                        <path d="M11.5 18.5l4 4 9-8.8" stroke="url(#colsaludTerracota)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 id="tituloNotificacion" class="h5 mb-0 fw-bold text-primary">
+                        ¡Solicitud registrada con éxito!
+                    </h3>
+                </span>
+                <button type="button"
+                    id="cerrarNotificacionX"
+                    class="btn-cerrar-svg"
+                    aria-label="Cerrar notificación">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </header>
+
+            <p class="mb-3">
+                Hemos registrado los datos de tu solicitud. Nuestro equipo confirmará tu turno:
+            </p>
+
+            <section id="detalleCitaFlotante" class="detalle-cita-box p-3 rounded-4 mb-3"></section>
+
+            <footer class="d-flex flex-wrap justify-content-end gap-2">
+                <a id="btnAbrirCorreo" href="#" class="btn btn-outline-medico btn-sm">
+                    Enviar respaldo por correo
+                </a>
+                <button type="button" id="cerrarNotificacionBtn" class="btn btn-medico btn-sm">
+                    Aceptar
+                </button>
+            </footer>
+        </article>
+    </aside>
+
+    <!-- =====================================================================
+         MODALES LEGALES E INSTITUCIONALES
+         ===================================================================== -->
+    <aside class="modal fade" id="modalPoliticaDatos" tabindex="-1" aria-labelledby="tituloModalDatos" aria-hidden="true">
+        <section class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <article class="modal-content rounded-4">
+                <header class="modal-header">
+                    <h3 class="modal-title h5 fw-bold text-primary" id="tituloModalDatos">
+                        Política de Tratamiento de Datos Personales y Datos Sensibles
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body small">
+                    <p>
+                        <strong>Responsable del tratamiento:</strong> Centro Clínico ColSalud &amp; Bienestar S.A.S. (NIT [Registrar NIT]), ubicado en Av. Salud y Bienestar #450, Edificio Médico Central, Bogotá, Colombia.
+                    </p>
+                    <p>
+                        <strong>Tratamiento de datos sensibles y menores de edad:</strong> De conformidad con la Ley 1581 de 2012, el Decreto 1377 de 2013, la Ley 2489 de 2025 y el Decreto 0769 de 2026, los datos relativos a la salud son datos sensibles. Para niños, niñas y adolescentes se requiere autorización previa y verificable de su padre, madre o representante legal.
+                    </p>
+                    <p class="mb-0">
+                        <strong>Derechos del titular (Habeas Data):</strong> Puedes conocer, actualizar, rectificar o revocar tu autorización escribiendo a <a href="mailto:protecciondatos@colsaludbienestar.com">protecciondatos@colsaludbienestar.com</a>.
+                    </p>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-medico btn-sm" data-bs-dismiss="modal">Entendido</button>
+                </footer>
+            </article>
+        </section>
+    </aside>
+
+    <aside class="modal fade" id="modalPoliticaCookies" tabindex="-1" aria-labelledby="tituloModalCookies" aria-hidden="true">
+        <section class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <article class="modal-content rounded-4">
+                <header class="modal-header">
+                    <h3 class="modal-title h5 fw-bold text-primary" id="tituloModalCookies">
+                        Política de Cookies y Almacenamiento Local
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body small">
+                    <p>
+                        <strong>¿Qué almacenamos?</strong> Este portal emplea exclusivamente almacenamiento técnico en tu navegador para recordar si elegiste modo claro/oscuro, el tamaño de letra y tu decisión sobre este aviso de cookies.
+                    </p>
+                    <p class="mb-0">
+                        <strong>Privacidad clínica garantizada:</strong> No utilizamos cookies publicitarias, de rastreo comercial ni almacenamos datos de salud o formularios en el navegador.
+                    </p>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-medico btn-sm" data-bs-dismiss="modal">Entendido</button>
+                </footer>
+            </article>
+        </section>
+    </aside>
+
+    <aside class="modal fade" id="modalDerechosDeberes" tabindex="-1" aria-labelledby="tituloModalDerechos" aria-hidden="true">
+        <section class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <article class="modal-content rounded-4">
+                <header class="modal-header">
+                    <h3 class="modal-title h5 fw-bold text-primary" id="tituloModalDerechos">
+                        Carta de Derechos y Deberes del Paciente (Resolución 229 de 2020)
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body small">
+                    <h4 class="h6 fw-bold text-primary">Tus derechos fundamentales:</h4>
+                    <ul>
+                        <li>Recibir atención en salud oportuna, humanizada, segura y sin discriminación.</li>
+                        <li>Recibir información clara y comprensible sobre tu estado de salud y tratamientos.</li>
+                        <li>Mantener la confidencialidad y reserva legal de tu historia clínica.</li>
+                        <li>Presentar peticiones, quejas, reclamos o felicitaciones ante el SIAU sin represalias.</li>
+                    </ul>
+                    <h4 class="h6 fw-bold text-primary">Tus deberes como usuario:</h4>
+                    <ul class="mb-0">
+                        <li>Suministrar información veraz y completa sobre tus antecedentes de salud.</li>
+                        <li>Tratar con respeto al personal asistencial, administrativo y a los demás pacientes.</li>
+                        <li>Cumplir puntualmente con las citas agendadas o cancelarlas con anticipación.</li>
+                    </ul>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-medico btn-sm" data-bs-dismiss="modal">Cerrar</button>
+                </footer>
+            </article>
+        </section>
+    </aside>
+
+    <aside class="modal fade" id="modalPortalPacientes" tabindex="-1" aria-labelledby="tituloModalPortal" aria-hidden="true">
+        <section class="modal-dialog modal-dialog-centered">
+            <article class="modal-content rounded-4">
+                <header class="modal-header">
+                    <h3 class="modal-title h5 fw-bold text-primary" id="tituloModalPortal">
+                        Portal Seguro de Pacientes
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </header>
+                <section class="modal-body small">
+                    <p>
+                        Para consultar resultados de laboratorio o solicitar copia de historia clínica bajo reserva legal (Ley 23 de 1981 y Resolución 1995 de 1999), el ingreso requiere autenticación con documento de identidad y verificación en dos pasos.
+                    </p>
+                    <p class="mb-0 text-muted">
+                        También puedes solicitar tus documentos presencialmente en Recepción Principal (Piso 1) presentando tu documento original.
+                    </p>
+                </section>
+                <footer class="modal-footer">
+                    <button type="button" class="btn btn-medico btn-sm" data-bs-dismiss="modal">Entendido</button>
+                </footer>
+            </article>
+        </section>
+    </aside>
+
+    <!-- =====================================================================
+         PIE DE PÁGINA INSTITUCIONAL
+         ===================================================================== -->
+    <footer class="pie-pagina py-4 mt-5 border-top">
+        <section class="container">
+            <section class="row align-items-center g-3 small">
+                <section class="col-md-6 text-center text-md-start">
+                    <strong class="text-primary">Centro Clínico ColSalud &amp; Bienestar S.A.S.</strong>
+                    <span class="d-block text-muted">
+                        Av. Salud y Bienestar #450, Edificio Médico Central, Bogotá, Colombia • Vigilado Supersalud
+                    </span>
+                </section>
+                <section class="col-md-6 text-center text-md-end d-flex flex-wrap justify-content-center justify-content-md-end gap-3">
+                    <a href="#modalPoliticaDatos" data-bs-toggle="modal" data-bs-target="#modalPoliticaDatos">Datos Personales</a>
+                    <a href="#modalPoliticaCookies" data-bs-toggle="modal" data-bs-target="#modalPoliticaCookies">Política de Cookies</a>
+                    <button type="button" id="btnConfigurarCookies" class="btn btn-link btn-sm p-0 text-decoration-underline">
+                        Configurar cookies
+                    </button>
+                </section>
+            </section>
+        </section>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Lógica de la aplicación -->
+    <script src="script.js"></script>
+</body>
+</html>
